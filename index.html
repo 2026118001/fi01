@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>연애 스타일 테스트</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f7;
+      text-align: center;
+      padding: 30px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6b81;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff4757;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>💖 연애 스타일 테스트</h2>
+  <div id="quiz"></div>
+  <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "연인이 연락이 없을 때 나는?",
+    a: [
+      { text: "불안해서 계속 확인한다", type: "집착형" },
+      { text: "조금 기다려본다", type: "균형형" },
+      { text: "신경 안 쓴다", type: "자유형" }
+    ]
+  },
+  {
+    q: "데이트 스타일은?",
+    a: [
+      { text: "항상 붙어있고 싶다", type: "집착형" },
+      { text: "적당히 만나면 좋다", type: "균형형" },
+      { text: "각자 시간도 중요", type: "자유형" }
+    ]
+  },
+  {
+    q: "싸웠을 때 나는?",
+    a: [
+      { text: "바로 해결해야 한다", type: "집착형" },
+      { text: "대화로 풀려고 한다", type: "균형형" },
+      { text: "시간 두고 생각한다", type: "자유형" }
+    ]
+  },
+  {
+    q: "연애에서 가장 중요한 건?",
+    a: [
+      { text: "애정 표현", type: "집착형" },
+      { text: "신뢰", type: "균형형" },
+      { text: "자유", type: "자유형" }
+    ]
+  },
+  {
+    q: "연인의 이성 친구는?",
+    a: [
+      { text: "솔직히 불편하다", type: "집착형" },
+      { text: "선은 지켜야 한다", type: "균형형" },
+      { text: "상관 없다", type: "자유형" }
+    ]
+  }
+];
+
+let current = 0;
+let scores = { 집착형: 0, 균형형: 0, 자유형: 0 };
+
+function showQuestion() {
+  if (current >= questions.length) {
+    showResult();
+    return;
+  }
+
+  const q = questions[current];
+  let html = `<h3>${q.q}</h3>`;
+  q.a.forEach(ans => {
+    html += `<button onclick="selectAnswer('${ans.type}')">${ans.text}</button>`;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function selectAnswer(type) {
+  scores[type]++;
+  current++;
+  showQuestion();
+}
+
+function showResult() {
+  let resultType = Object.keys(scores).reduce((a, b) =>
+    scores[a] > scores[b] ? a : b
+  );
+
+  let description = "";
+  let match = "";
+
+  if (resultType === "집착형") {
+    description = "💔 당신은 애정이 깊고 몰입하는 스타일입니다.";
+    match = "👉 균형형과 궁합이 좋아요!";
+  } else if (resultType === "균형형") {
+    description = "💖 당신은 안정적이고 성숙한 연애를 하는 스타일입니다.";
+    match = "👉 어떤 타입과도 잘 맞는 편이에요!";
+  } else {
+    description = "🌿 당신은 자유롭고 독립적인 연애 스타일입니다.";
+    match = "👉 집착형과 만나면 균형을 잡을 수 있어요!";
+  }
+
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("result").innerHTML =
+    `당신의 연애 스타일은 <br><br><strong>${resultType}</strong><br><br>${description}<br><br>${match}`;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
